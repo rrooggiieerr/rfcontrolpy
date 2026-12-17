@@ -2,7 +2,7 @@
 
 ![Python][python-shield]
 [![GitHub Release][releases-shield]][releases]
-[![Licence][license-shield]][license]
+[![License][license-shield]][license]
 [![Maintainer][maintainer-shield]][maintainer]  
 [![GitHub Sponsors][github-shield]][github]
 [![BuyMeCoffee][buymecoffee-shield]][buymecoffee]
@@ -16,8 +16,7 @@ switches and weather stations.
 It works together with the [RFControl](https://github.com/pimatic/RFControl) Arduino library
 for receiving the signals.
 
-The Python port now contains a working controller and a dozen of protocols. Not all protocols are
-ported yet due to low demand or lack of hardware.
+The Python port contains the controller and all protocols of the original implementation.
 
 You can find a list of all supported protocols [here](protocols.md).
 
@@ -74,8 +73,8 @@ and the pulse count must match.
 
 ### Protocol Parsing
 
-If a protocol matches, its `parse` function is called with the pulse sequence. Most protocols are
-parsed almost the same way. First the pulse sequence must be converted to a binary representation.
+If a protocol matches, its `decode` function is called with the pulse sequence. Most protocols are
+decoded almost the same way. First the pulse sequence must be converted to a binary representation.
 
 In almost all cases there exist a mapping from pulse sequences to a binary `0` and `1`. In this
 example the pulse sequence `0110` represents a binary `0` and `0101` maps to a binary `1`:
@@ -122,9 +121,10 @@ The algorithm is the following:
 4. If we have more than 3 buckets and two of the buckets are similar (`b1*2 < b2`) we merge them to just one bucket by averaging and adapting the pulses in rfcontrolpy `fix_pulses`
 5. Go to step 3
 
-## Contribution and appreciation
+## Contributing and supporting this project
 
-You can contribute to this library, or show your appreciation, in the following ways.
+Are you enjoying this Python library? There are several ways you can contribute to the project,
+help other users, or support my work.
 
 ### Add a protocol for you device
 
@@ -147,21 +147,28 @@ protocol to this library.
 
 ### Star this library
 
-Help other users find this library by starring this GitHub page. Click **⭐ Star** on the top right
-of the GitHub page.
+Help other RFControl users discover this library by starring the GitHub repository. Just click
+**⭐ Star** at the top right of [this page](https://github.com/rrooggiieerr/rfcontrolpy).
 
 ### Support my work
 
-Do you enjoy using this Python library? Please consider supporting my work through one of the following
-platforms. Your contribution is greatly appreciated and keeps me motivated:
+I’ve put a lot of time and effort into developing and maintaining this library. If you find it
+useful, please consider supporting its continued development by [sponsoring me on GitHub][github]
+or [buying me a coffee ☕️][buymecoffee].
+
+Your support is greatly appreciated and helps keep me motivated to continue developing and
+maintaining this library!
 
 [![GitHub Sponsors][github-shield]][github]
 [![BuyMeCoffee][buymecoffee-shield]][buymecoffee]
 
 ### Hire me
 
-If you're in need of a freelance Python developer for your project please contact me, you can find
-my email address on [my GitHub profile](https://github.com/rrooggiieerr).
+Would you like a Home Assistant integration developed for your product, or do you need an
+experienced Python developer for your project?
+
+I'm available for freelance development work. You can find my contact details on
+[my GitHub profile](https://github.com/rrooggiieerr).
 
 [python-shield]: https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54
 [releases]: https://github.com/rrooggiieerr/rfcontrolpy/releases
